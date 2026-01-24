@@ -1,0 +1,13 @@
+global using ExaminationSystem.Models;
+global using ExaminationSystem.ViewModels.Account;
+global using Microsoft.AspNetCore.Authorization;
+global using Microsoft.AspNetCore.Identity;
+global using Microsoft.AspNetCore.Mvc;
+global using Microsoft.EntityFrameworkCore;
+global using ExaminationSystem.Data;
+global using System.Diagnostics;
+global using ExaminationSystem;
+global using ExaminationSystem.ViewModels.Admin;
+global using Microsoft.AspNetCore.Mvc.Rendering;
+global using System.ComponentModel.DataAnnotations;
+global using Microsoft.AspNetCore.Identity.EntityFrameworkCore;

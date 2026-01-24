@@ -1,0 +1,50 @@
+﻿@model ExaminationSystem.Models.Track
+
+@{
+    ViewData["Title"] = "Delete Track";
+    var count = ViewBag.StudentCount ?? 0;
+}
+
+<h2 class="text-danger mb-4">Delete Track</h2>
+
+<div class="card shadow p-4">
+
+    <h5 class="mb-3">Track Info</h5>
+
+    <dl class="row">
+        <dt class="col-sm-2">Name</dt>
+        <dd class="col-sm-10">@Model.Name</dd>
+
+        <dt class="col-sm-2">Description</dt>
+        <dd class="col-sm-10">@Model.Description</dd>
+    </dl>
+
+    @if (count > 0)
+    {
+        <div class="alert alert-danger mt-3">
+            Deleting this track will permanently delete
+            <b>@count students</b> assigned to it.
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning mt-3">
+            This track has no students.
+        </div>
+    }
+
+    <form asp-action="Delete"
+          onsubmit="return confirm('This will delete the track and all related students. Continue?');">
+
+        <input type="hidden" asp-for="Id"/>
+
+        <button type="submit" class="btn btn-danger">
+            Delete
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Cancel
+        </a>
+    </form>
+
+</div>

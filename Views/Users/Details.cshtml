@@ -1,0 +1,101 @@
+@model User
+@{
+    ViewData["Title"] = "User Details";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0"><i class="bi bi-person me-2"></i>User Details</h4>
+            </div>
+            <div class="card-body p-4">
+                <div class="row">
+                    <div class="col-md-6">
+                        <dl>
+                            <dt class="text-muted">Full Name</dt>
+                            <dd class="fs-5">@Model.FullName</dd>
+
+                            <dt class="text-muted">Email</dt>
+                            <dd>@Model.Email</dd>
+
+                            <dt class="text-muted">Role</dt>
+                            <dd>
+                                @{
+                                    var role = ViewBag.Role as string;
+                                    var badgeClass = role switch
+                                    {
+                                        "Admin" => "bg-danger",
+                                        "Instructor" => "bg-primary",
+                                        "Student" => "bg-success",
+                                        _ => "bg-secondary"
+                                    };
+                                }
+                                <span class="badge @badgeClass fs-6">@role</span>
+                            </dd>
+
+                            <dt class="text-muted">Status</dt>
+                            <dd>
+                                @if (Model.IsActive)
+                                {
+                                    <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Active</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary"><i class="bi bi-x-circle me-1"></i>Inactive</span>
+                                }
+                            </dd>
+                        </dl>
+                    </div>
+                    <div class="col-md-6">
+                        @if (Model.Student != null)
+                        {
+                            <div class="card bg-light">
+                                <div class="card-header">
+                                    <i class="bi bi-mortarboard me-2"></i>Student Information
+                                </div>
+                                <div class="card-body">
+                                    <dl class="mb-0">
+                                        <dt class="text-muted">Intake Number</dt>
+                                        <dd>@Model.Student.IntakeNumber</dd>
+
+                                        <dt class="text-muted">Track</dt>
+                                        <dd>@Model.Student.Track?.Name</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        }
+
+                        @if (Model.Instructor != null)
+                        {
+                            <div class="card bg-light">
+                                <div class="card-header">
+                                    <i class="bi bi-person-workspace me-2"></i>Instructor Information
+                                </div>
+                                <div class="card-body">
+                                    <dl class="mb-0">
+                                        <dt class="text-muted">Salary</dt>
+                                        <dd>@Model.Instructor.Salary.ToString("C")</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="d-flex gap-2">
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+                        <i class="bi bi-pencil me-2"></i>Edit
+                    </a>
+                    <a asp-action="ResetPassword" asp-route-id="@Model.Id" class="btn btn-warning">
+                        <i class="bi bi-key me-2"></i>Reset Password
+                    </a>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-2"></i>Back to List
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
