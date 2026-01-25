@@ -4,8 +4,8 @@
 
 <div class="row">
     <div class="col-12">
-        <div class="text-center py-5">
-            <h1 class="display-4">
+        <div class="py-5">
+            <h1 class="display-4 fw-bold">
                 <i class="bi bi-mortarboard-fill text-primary"></i>
                 Welcome to Examination System
             </h1>
@@ -34,8 +34,7 @@
 else
 {
     <div class="row">
-        @* Admin Dashboard *@
-        @if (User.IsInRole("Admin"))
+        @if (User.IsInRole(Roles.Admin))
         {
             <div class="col-md-4 mb-4">
                 <div class="card shadow-sm h-100 border-danger">
@@ -45,12 +44,26 @@ else
                     <div class="card-body">
                         <p>Manage users, tracks, and system settings.</p>
                         <ul class="list-unstyled">
-                            <li><a asp-controller="Users" asp-action="Index">
-                                <i class="bi bi-people me-2"></i>Manage Users
-                            </a></li>
-                            <li><a asp-controller="Tracks" asp-action="Index">
-                                <i class="bi bi-diagram-3 me-2"></i>Manage Tracks
-                            </a></li>
+                            <li>
+                                <a asp-controller="Users" asp-action="Index">
+                                    <i class="bi bi-people me-2"></i>Manage Users
+                                </a>
+                            </li>
+                            <li>
+                                <a asp-controller="Tracks" asp-action="Index">
+                                    <i class="bi bi-diagram-3 me-2"></i>Manage Tracks
+                                </a>
+                            </li>
+                            <li>
+                                <a asp-controller="Courses" asp-action="Index">
+                                    <i class="bi bi-book me-2"></i>Manage Courses
+                                </a>
+                            </li>
+                            <li>
+                                <a asp-controller="Topics" asp-action="Index">
+                                    <i class="bi bi-book me-2"></i>Manage Topics
+                                </a>
+                            </li>
                         </ul>
                     </div>
                     <div class="card-footer">
@@ -61,9 +74,7 @@ else
                 </div>
             </div>
         }
-
-        @* Instructor Dashboard *@
-        @if (User.IsInRole("Instructor") || User.IsInRole("Admin"))
+        @if (User.IsInRole(Roles.Instructor) || User.IsInRole(Roles.Admin))
         {
             <div class="col-md-4 mb-4">
                 <div class="card shadow-sm h-100 border-primary">
@@ -73,28 +84,16 @@ else
                     <div class="card-body">
                         <p>Create and manage exams for your students.</p>
                         <ul class="list-unstyled">
-                            <li><a asp-controller="Exams" asp-action="Index">
-                                <i class="bi bi-list me-2"></i>View All Exams
-                            </a></li>
-                            <li><a asp-controller="Exams" asp-action="Create">
-                                <i class="bi bi-plus-circle me-2"></i>Create New Exam
-                            </a></li>
-                            <li><a asp-controller="Questions" asp-action="Index">
-                                <i class="bi bi-question-circle me-2"></i>Question Bank
-                            </a></li>
+
                         </ul>
                     </div>
                     <div class="card-footer">
-                        <a asp-controller="Exams" asp-action="Index" class="btn btn-outline-primary btn-sm">
-                            Go to Exams
-                        </a>
                     </div>
                 </div>
             </div>
         }
 
-        @* Student Dashboard *@
-        @if (User.IsInRole("Student"))
+        @if (User.IsInRole(Roles.Student))
         {
             <div class="col-md-4 mb-4">
                 <div class="card shadow-sm h-100 border-success">
@@ -104,24 +103,24 @@ else
                     <div class="card-body">
                         <p>View and take your assigned exams.</p>
                         <ul class="list-unstyled">
-                            <li><a asp-controller="StudentExams" asp-action="Available">
-                                <i class="bi bi-calendar-check me-2"></i>Available Exams
-                            </a></li>
-                            <li><a asp-controller="StudentExams" asp-action="Results">
-                                <i class="bi bi-graph-up me-2"></i>My Results
-                            </a></li>
+                            <li>
+                                <a asp-controller="StudentExams" asp-action="Available">
+                                    <i class="bi bi-calendar-check me-2"></i>Available Exams
+                                </a>
+                            </li>
+                            <li>
+                                <a asp-controller="StudentExams" asp-action="Results">
+                                    <i class="bi bi-graph-up me-2"></i>My Results
+                                </a>
+                            </li>
                         </ul>
                     </div>
                     <div class="card-footer">
-                        <a asp-controller="StudentExams" asp-action="Available" class="btn btn-outline-success btn-sm">
-                            View Available Exams
-                        </a>
                     </div>
                 </div>
             </div>
         }
 
-        @* Profile Card - All Users *@
         <div class="col-md-4 mb-4">
             <div class="card shadow-sm h-100 border-secondary">
                 <div class="card-header bg-secondary text-white">
@@ -129,16 +128,17 @@ else
                 </div>
                 <div class="card-body">
                     <p><strong>Logged in as:</strong> @User.Identity?.Name</p>
-                    <p><strong>Role:</strong> 
-                        @if (User.IsInRole("Admin"))
+                    <p>
+                        <strong>Role:</strong>
+                        @if (User.IsInRole(Roles.Admin))
                         {
                             <span class="badge bg-danger">Admin</span>
                         }
-                        else if (User.IsInRole("Instructor"))
+                        @if (User.IsInRole(Roles.Instructor))
                         {
                             <span class="badge bg-primary">Instructor</span>
                         }
-                        else if (User.IsInRole("Student"))
+                        @if (User.IsInRole(Roles.Student))
                         {
                             <span class="badge bg-success">Student</span>
                         }

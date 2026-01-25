@@ -1,3 +1,6 @@
+using ExaminationSystem.Interfaces;
+using ExaminationSystem.Services;
+
 namespace ExaminationSystem;
 
 public static class DependencyInjection
@@ -10,6 +13,8 @@ public static class DependencyInjection
         services.AddDatabase(configuration);
         services.AddIdentityServices();
         services.AddCookieServices();
+        services.AddApplicationServices();
+        services.AddAutoMapperServices();
 
         return services;
     }
@@ -76,5 +81,24 @@ public static class DependencyInjection
     {
         using var scope = app.Services.CreateScope();
         await DbSeeder.SeedRolesAndAdminAsync(scope.ServiceProvider);
+    }
+
+    private static IServiceCollection AddApplicationServices(
+        this IServiceCollection services)
+    {
+        services.AddScoped<ICourseService, CourseService>();
+        services.AddScoped<ITrackService, TrackService>();
+        services.AddScoped<IUserService, UserService>();
+        services.AddScoped<ITopicService, TopicService>();
+
+
+        return services;
+    }
+
+    private static IServiceCollection AddAutoMapperServices(
+        this IServiceCollection services)
+    {
+        services.AddAutoMapper(typeof(MappingProfile).Assembly);
+        return services;
     }
 }

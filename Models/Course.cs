@@ -16,5 +16,6 @@ public class Course
 
     public ICollection<Instructor> Instructors { get; set; } = [];
 
-    public ICollection<Track> Tracks { get; set; } = [];
+    public ICollection<CourseTrack> CourseTracks { get; set; }
+
 }

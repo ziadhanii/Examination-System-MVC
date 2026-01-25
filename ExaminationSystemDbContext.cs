@@ -22,6 +22,7 @@ public class ExaminationSystemDbContext
     public DbSet<StudentCourse> StudentCourses { get; set; }
     public DbSet<Topic> Topics { get; set; }
     public DbSet<Track> Tracks { get; set; }
+    public DbSet<CourseTrack> CourseTrack { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -64,8 +65,8 @@ public class ExaminationSystemDbContext
         modelBuilder.Entity<StudentCourse>()
             .HasKey(x => new { x.StudentId, x.CourseId, x.IsCorrective });
 
-        modelBuilder.Entity<Track>()
-            .HasMany(t => t.Courses)
-            .WithMany(c => c.Tracks);
+
+        modelBuilder.Entity<CourseTrack>()
+            .HasKey(ct => new { ct.CourseId, ct.TrackId });
     }
 }

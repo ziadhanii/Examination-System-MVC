@@ -1,0 +1,106 @@
+﻿@model TopicIndexViewModel
+@{
+    ViewData["Title"] = "Topics";
+}
+
+<div class="container py-4">
+
+    <h2 class="mb-4">Topics Management</h2>
+
+    <div class="row g-4">
+
+        <div class="col-lg-4">
+
+            <div class="card shadow-sm border-primary">
+                <div class="card-header bg-primary text-white">
+                    @(Model.IsEditing ? "Edit Topic" : "Create Topic")
+                </div>
+
+                <div class="card-body">
+
+                    <form asp-action="@(Model.IsEditing ? "Edit" : "Create")" method="post">
+
+                        <input type="hidden" asp-for="FormModel.Id"/>
+
+                        <div class="mb-3">
+                            <label asp-for="FormModel.Name" class="form-label"></label>
+                            <input asp-for="FormModel.Name" class="form-control"/>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="FormModel.CourseId" class="form-label"></label>
+                            <select asp-for="FormModel.CourseId"
+                                    asp-items="Model.FormModel.Courses"
+                                    class="form-select">
+                                <option value="">Select Course</option>
+                            </select>
+                        </div>
+
+                        <button class="btn btn-primary w-100">
+                            Save
+                        </button>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm">
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+
+                        <thead class="table-light">
+                        <tr>
+                            <th>Name</th>
+                            <th>Course</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+
+                        @foreach (var topic in Model.Topics)
+                        {
+                            <tr>
+                                <td>@topic.Name</td>
+                                <td>@topic.CourseName</td>
+
+                                <td class="text-end">
+
+                                    <div class="d-flex gap-2 justify-content-end">
+
+                                        <a asp-action="Index"
+                                           asp-route-editId="@topic.Id"
+                                           class="btn btn-sm btn-outline-warning">
+                                            ✏
+                                        </a>
+
+                                        <form asp-action="Delete"
+                                              asp-route-id="@topic.Id"
+                                              method="post"
+                                              class="d-inline">
+
+                                            <button class="btn btn-sm btn-outline-danger">
+                                                🗑
+                                            </button>
+                                        </form>
+
+                                    </div>
+
+                                </td>
+                            </tr>
+                        }
+
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>

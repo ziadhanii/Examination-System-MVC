@@ -9,5 +9,5 @@ public class Track
 
     public ICollection<Student> Students { get; set; } = [];
 
-    public ICollection<Course> Courses { get; set; } = [];
+    public ICollection<CourseTrack> CourseTracks { get; set; }
 }
